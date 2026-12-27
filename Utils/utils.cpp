@@ -17,6 +17,7 @@ void dfs(int v,int** matriz,vector<bool>& visitados,vector<int>& comp,int n) {
 }
 
 vector<vector<int>> componentes(hungarian_problem_t& p){
+    // Se componentes.size() > 1 => Tem Subtours
     int n = p.num_rows;
     vector<bool> visitados(n,false);
     vector<vector<int>> componentes;
