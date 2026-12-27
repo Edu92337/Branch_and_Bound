@@ -2,16 +2,15 @@
 #include"Data.h"
 #include<vector>
 
-typedef struct Solucao Solucao;
+using namespace std;
+typedef struct Node Node;
 
-struct Solucao {
-    Solucao(Data *data_original);
-    Data* data; // ponteiro para o objeto Data que vai ser passado para todas as soluções
-    std::vector<vector<int>>sequencia;
-    double valor_obj; // custo da solução 
-    void exibe_solucao();
-    void add_no(double x);
-    void calcula_valor_obj();
-    inline double dist(int i,int j) {return data->getDistance(i,j);};
+struct Node {
+    
+    vector<pair<int,int>>arcos_proibidos; // Lista de arcos proibidos no NO
+    vector<vector<int>>subtours;
+    double lower_bound;
+    int escolhido; // Indice do menos Subtour
+    bool viavel; // Indica se a solução do AP_tsp é viável
 };
 
