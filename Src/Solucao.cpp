@@ -1,25 +1,32 @@
 #include<iostream>
 #include<vector>
 #include"Solucao.hpp"
+#include"algoritmo-hungaro/src/hungarian.h"
+#include"Utils/utils.cpp"
 
-Solucao::Solucao(Data* data_original){
-    valor_obj = 0;
-    data = data_original;
-}
-
-void Solucao::exibe_solucao(){
-    for(int i = 0;i<sequencia.size();i++){
-        std::cout<<sequencia[i]<<" -> ";
-    } std::cout<<'\n';
-}
+using namespace std;
 
 
-
-void Solucao::calcula_valor_obj(){
-    Solucao::valor_obj = 0;
-    for(int i = 0;i<Solucao::sequencia.size()-1;i++){
-        // incrementa o custo de ir da cidade atual (i) para a proxima da sequencia (i + 1)
-        Solucao::valor_obj += data->getDistance(sequencia[i],sequencia[i+1]);
+void Node::update_node(Node* node){
+    hungarian_problem_t p;
+    vector<vector<int>>subtours;
+    int n = p.num_cols;
+    //Atualiza arcos proibidos;
+    for(auto [i,j] : node->arcos_proibidos){
+        p.cost[i][j] = 99999999;
     }
-}
+    // Falta arrumar essa matriz de custos,como ela ta sendo passada pelo codigo
+    // Só deve passar uma vez, não precisa sobrecarregar abrindo ela várias vezes
+    // Pensar onde colocar !
+    
+    //double** cost = p.cost;
+    int mode = HUNGARIAN_MODE_MINIMIZE_COST;
+    hungarian_init(&p,cost,n,n,mode);
 
+    node->lower_bound = hungarian_solve(&p);
+    subtours = componentes(p);
+
+    node->subtours = subtours;
+    node->escolhido = 0; // Está ordenado do menor para o maior -> 0 é semopre o menor
+    node->viavel = solucao_viavel(p);
+}

@@ -12,5 +12,6 @@ struct Node {
     double lower_bound;
     int escolhido; // Indice do menos Subtour
     bool viavel; // Indica se a solução do AP_tsp é viável
+    void update_node(Node* node);
 };
 
