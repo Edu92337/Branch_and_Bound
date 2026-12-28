@@ -39,7 +39,7 @@ extern "C" {
 typedef struct {
   int num_rows;
   int num_cols;
-  int** cost;
+  double** cost;
   int** assignment;  
 } hungarian_problem_t;
 
