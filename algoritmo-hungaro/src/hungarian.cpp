@@ -48,6 +48,19 @@ void hungarian_print_matrix(int** C, int rows, int cols) {
   fprintf(stderr, "\n");
 }
 
+void hungarian_print_matrix(double** C, int rows, int cols) {
+  int i,j;
+  fprintf(stderr , "\n");
+  for(i=0; i<rows; i++) {
+    fprintf(stderr, " [");
+    for(j=0; j<cols; j++) {
+      fprintf(stderr, "%8.2f ",C[i][j]);
+    }
+    fprintf(stderr, "]\n");
+  }
+  fprintf(stderr, "\n");
+}
+
 void hungarian_print_assignment(hungarian_problem_t* p) {
   hungarian_print_matrix(p->assignment, p->num_rows, p->num_cols) ;
 }
@@ -87,13 +100,13 @@ int hungarian_init(hungarian_problem_t* p, double** cost_matrix, int rows, int c
   p->num_rows = rows;
   p->num_cols = cols;
 
-  p->cost = (int**)calloc(rows,sizeof(int*));
+  p->cost = (double**)calloc(rows,sizeof(double*));
   hungarian_test_alloc(p->cost);
   p->assignment = (int**)calloc(rows,sizeof(int*));
   hungarian_test_alloc(p->assignment);
 
   for(i=0; i<p->num_rows; i++) {
-    p->cost[i] = (int*)calloc(cols,sizeof(int));
+    p->cost[i] = (double*)calloc(cols,sizeof(double));
     hungarian_test_alloc(p->cost[i]);
     p->assignment[i] = (int*)calloc(cols,sizeof(int));
     hungarian_test_alloc(p->assignment[i]);
