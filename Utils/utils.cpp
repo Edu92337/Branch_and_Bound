@@ -47,6 +47,5 @@ vector<pair<int,int>> arcos(const vector<int>& comp) {
 bool solucao_viavel(hungarian_problem_t& p){
     // 1. Cada cidade é visitada uma única vez
     // 2. O caminho deve iniciar e terminar na mesma cidade
-    vector<vector<int>>subtours = componentes(p);
-    
+    return componentes(p).size() == 1;
 }
