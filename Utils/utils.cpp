@@ -35,7 +35,7 @@ vector<vector<int>> componentes(hungarian_problem_t& p){
     );
     return componentes;
 }
- 
+
 vector<pair<int,int>> arcos(const vector<int>& comp) {
     vector<pair<int,int>> a;
     for (int i = 0; i < comp.size(); i++)
