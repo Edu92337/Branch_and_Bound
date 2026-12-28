@@ -1,5 +1,6 @@
 #pragma once
-#include"Data.h"
+#include"algoritmo-hungaro/src/Data.h"
+#include "algoritmo-hungaro/src/hungarian.h"
 #include<vector>
 
 using namespace std;
@@ -12,6 +13,6 @@ struct Node {
     double lower_bound;
     int escolhido; // Indice do menos Subtour
     bool viavel; // Indica se a solução do AP_tsp é viável
-    void update_node(Node* node);
+    void update_node(hungarian_problem_t& p_original);
 };
 
