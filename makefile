@@ -1,5 +1,5 @@
 CXX      = g++
-CXXFLAGS = -std=c++17 -O2 -Wall -I.
+CXXFLAGS = -std=c++17 -O3 -Wall -I.
 # Gera os .d, para recompilar quando um header (ou Utils/utils.cpp) mudar
 DEPFLAGS = -MMD -MP
 
